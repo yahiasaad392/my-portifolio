@@ -6,7 +6,7 @@ export const personal = {
   email: 'ys5313944@gmail.com',
   github: 'https://github.com/yahiasaad392',
   linkedin: 'https://www.linkedin.com/in/yahia-saad-ab119236b/',
-  cv: '/Yahia_Saad_CV (2).pdf',
+  cv: '/Yahia saad CV.pdf',
   photos: {
     hero: '/images/photos/photo-1.jpeg',
     about: '/images/photos/photo-2.jpeg',
