@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { brandAssets, navItems, personal } from '@/data/personal'
 import { cn } from '@/lib/utils'
 
@@ -75,17 +75,6 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href={personal.cvPath}
-            download
-            className="inline-flex items-center gap-1.5 border border-[#EDBB00]/45 bg-[#EDBB00]/10 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F7D34A] transition-all hover:border-[#EDBB00] hover:bg-[#EDBB00] hover:text-[#060A14]"
-          >
-            <span>Resume</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-
         {/* Mobile menu button */}
         <button
           type="button"
@@ -117,17 +106,6 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="mt-4 pt-2">
-            <a
-              href={personal.cvPath}
-              download
-              onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center gap-2 border border-[#EDBB00]/60 bg-[#EDBB00]/12 px-4 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F7D34A]"
-            >
-              <span>Download Resume</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
         </div>
       )}
     </header>

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { Award, BadgeCheck, ExternalLink, ShieldCheck } from 'lucide-react'
+import { Award, BadgeCheck, ExternalLink } from 'lucide-react'
 import BlurText from '@/components/reactbits/BlurText'
 import SpotlightCard from '@/components/reactbits/SpotlightCard'
 import TiltedCard from '@/components/reactbits/TiltedCard'
@@ -42,7 +42,7 @@ export default function Certifications() {
           </span>
         </div>
 
-        {/* Row 1: Primary IBM SkillsBuild Micro-Credentials */}
+        {/* Row 1: All 4 Credly Verified Square Badges (IBM SkillsBuild + Red Hat Academy) */}
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           {ibmCerts.map((cert, idx) => (
             <motion.div
@@ -111,11 +111,11 @@ export default function Certifications() {
           ))}
         </div>
 
-        {/* Row 2: All Additional Diplomas, Certificates & Red Hat Credentials (Visually Displayed) */}
+        {/* Row 2: Diplomas & Training Certificates (Landscape Previews) */}
         {otherCerts.length > 0 && (
           <div className="mt-10">
             <p className="mb-5 font-mono text-xs uppercase tracking-[0.22em] text-[#EDBB00]">
-              Diplomas, Technical Training &amp; Red Hat Credentials
+              Diplomas &amp; Technical Training Certificates
             </p>
             <div className="grid gap-6 md:grid-cols-2">
               {otherCerts.map((cert, idx) => (
@@ -135,8 +135,7 @@ export default function Certifications() {
                     className="flex h-full flex-col justify-between border-white/12 bg-[#0A1122] p-5 sm:p-6"
                   >
                     <div>
-                      {/* Visual Certificate Preview OR Red Hat Verified Plaque */}
-                      {cert.image ? (
+                      {cert.image && (
                         <div className="mb-5 overflow-hidden border border-white/15 bg-[#060A14]">
                           <img
                             src={cert.image}
@@ -145,25 +144,6 @@ export default function Certifications() {
                             decoding="async"
                             className="aspect-[16/10] w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
                           />
-                        </div>
-                      ) : (
-                        <div className="mb-5 flex aspect-[16/7] items-center justify-between border border-[#A50044]/40 bg-gradient-to-br from-[#1A0B15] via-[#0B1224] to-[#060A14] px-6 py-5">
-                          <div>
-                            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F48FB1]">
-                              Official Credly Credential
-                            </span>
-                            <p className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
-                              {cert.issuer}
-                            </p>
-                            {cert.credentialId && (
-                              <p className="mt-1 font-mono text-[11px] text-[#EDBB00]">
-                                ID: {cert.credentialId.slice(0, 18)}…
-                              </p>
-                            )}
-                          </div>
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[#EDBB00]/45 bg-[#060A14]/80 text-[#EDBB00]">
-                            <ShieldCheck className="h-7 w-7" />
-                          </div>
                         </div>
                       )}
 

@@ -55,11 +55,11 @@ export const certifications: Certification[] = [
     issuerBadge: 'Credly Verified',
     description:
       'Linux system administration fundamentals including shell scripting, file systems, permissions, and system services.',
-    image: null,
+    image: '/images/red-hat-system-administration-i-rh124-rha-ver-10.png',
     credlyUrl:
       'https://www.credly.com/badges/d62bc8a5-2aa2-45ff-919c-01bc860b8d53',
     credentialId: 'd62bc8a5-2aa2-45ff-919c-01bc860b8d53',
-    primary: false,
+    primary: true,
   },
   {
     id: 'redhat-ad141',
@@ -68,10 +68,10 @@ export const certifications: Certification[] = [
     issuerBadge: 'Credly Verified',
     description:
       'Python programming fundamentals and application development on Red Hat platforms.',
-    image: null,
+    image: '/images/python-programming-with-red-hat-ad141-rha-ver-9-0.png',
     credlyUrl:
       'https://www.credly.com/badges/a3f9861a-a475-4867-bd0f-8baef685dc96',
     credentialId: 'a3f9861a-a475-4867-bd0f-8baef685dc96',
-    primary: false,
+    primary: true,
   },
 ]
