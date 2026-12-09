@@ -9,6 +9,9 @@ interface BlurTextProps {
   animateBy?: 'words' | 'block'
 }
 
+/**
+ * GPU-composited editorial text reveal (transform + opacity only — zero mobile blur jank).
+ */
 export default function BlurText({
   text,
   className,
@@ -21,10 +24,10 @@ export default function BlurText({
   if (animateBy === 'block') {
     return (
       <motion.div
-        initial={{ opacity: 0, filter: 'blur(10px)', y: 16 }}
-        whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         <Tag className={className}>{text}</Tag>
       </motion.div>
@@ -38,13 +41,13 @@ export default function BlurText({
       {words.map((word, idx) => (
         <motion.span
           key={`${word}-${idx}`}
-          className="inline-block will-change-[transform,filter,opacity]"
-          initial={{ opacity: 0, filter: 'blur(10px)', y: 18 }}
-          whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          className="inline-block will-change-transform"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{
-            duration: 0.55,
-            delay: delay + idx * 0.055,
+            duration: 0.42,
+            delay: delay + Math.min(idx, 8) * 0.04,
             ease: [0.22, 1, 0.36, 1],
           }}
         >

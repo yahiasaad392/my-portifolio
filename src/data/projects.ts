@@ -78,7 +78,7 @@ export const projects: Project[] = [
     category: 'Web Application',
     description:
       'Interactive recipe discovery app with live search, category & area filtering, ingredient exploration, and client-side RegEx validation powered by a live meals API.',
-    image: '/images/projects/yummy.png',
+    image: '/images/projects/yummy.jpg',
     liveUrl: 'https://yahiasaad392.github.io/yummy/',
     githubUrl: 'https://github.com/yahiasaad392/yummy',
     technologies: ['JavaScript', 'HTML/CSS', 'REST API'],

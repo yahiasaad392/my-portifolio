@@ -245,7 +245,7 @@ export default function CipherPortrait({
         className
       )}
     >
-      {/* Dynamic Blaugrana + Gold Studio Aura Behind Silhouette */}
+      {/* Dynamic Blaugrana + Gold Studio Aura Behind Silhouette (hidden blur on small mobile for 60fps) */}
       <motion.div
         aria-hidden="true"
         animate={
@@ -257,7 +257,7 @@ export default function CipherPortrait({
               }
         }
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute top-[18%] h-[320px] w-[320px] rounded-full blur-3xl sm:h-[420px] sm:w-[420px]"
+        className="pointer-events-none absolute top-[18%] hidden h-[320px] w-[320px] rounded-full blur-3xl sm:block sm:h-[420px] sm:w-[420px]"
         style={{
           background:
             'radial-gradient(circle at 35% 35%, rgba(0, 77, 152, 0.55), rgba(165, 0, 68, 0.42) 55%, rgba(237, 187, 0, 0.22) 85%, transparent 100%)',

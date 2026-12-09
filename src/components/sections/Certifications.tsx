@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight, BadgeCheck, ExternalLink } from 'lucide-react'
+import { Award, BadgeCheck, ExternalLink, ShieldCheck } from 'lucide-react'
 import BlurText from '@/components/reactbits/BlurText'
 import SpotlightCard from '@/components/reactbits/SpotlightCard'
 import TiltedCard from '@/components/reactbits/TiltedCard'
@@ -8,12 +8,12 @@ import { certifications } from '@/data/certifications'
 
 export default function Certifications() {
   const ibmCerts = certifications.filter((c) => c.primary)
-  const secondaryCerts = certifications.filter((c) => !c.primary)
+  const otherCerts = certifications.filter((c) => !c.primary)
 
   return (
     <section
       id="certifications"
-      className="bg-blaugrana-editorial relative overflow-hidden border-t border-white/10 py-24 sm:py-32"
+      className="bg-blaugrana-editorial relative overflow-hidden border-t border-white/10 py-20 sm:py-32"
     >
       {/* Oversized desktop edge numeral */}
       <span
@@ -24,7 +24,7 @@ export default function Certifications() {
       </span>
 
       <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-14">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-[#EDBB00]/20 pb-8">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-[#EDBB00]/20 pb-8">
           <div>
             <div className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
               <span className="font-bold text-[#EDBB00]">04</span>
@@ -33,24 +33,24 @@ export default function Certifications() {
             </div>
             <BlurText
               as="h2"
-              text="IBM SkillsBuild micro-credentials & formal training."
+              text="All certifications, diplomas & verified credentials."
               className="max-w-3xl font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl"
             />
           </div>
           <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#EDBB00]">
-            Credly Verified
+            {certifications.length} Verified Credentials
           </span>
         </div>
 
-        {/* Primary Showcase: 2 IBM SkillsBuild Credentials */}
-        <div className="grid gap-8 lg:grid-cols-2">
+        {/* Row 1: Primary IBM SkillsBuild Micro-Credentials */}
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           {ibmCerts.map((cert, idx) => (
             <motion.div
               key={cert.id}
-              initial={{ opacity: 0, y: 22 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.1 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
             >
               <TiltedCard maxRotate={4} scaleOnHover={1.01}>
                 <SpotlightCard
@@ -59,7 +59,7 @@ export default function Certifications() {
                       ? 'rgba(0, 77, 152, 0.28)'
                       : 'rgba(165, 0, 68, 0.26)'
                   }
-                  className="h-full border-[#EDBB00]/30 bg-[#0A1122] p-6 sm:p-8"
+                  className="h-full border-[#EDBB00]/35 bg-[#0A1122] p-6 sm:p-8"
                 >
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
                     {cert.image && (
@@ -69,6 +69,7 @@ export default function Certifications() {
                             src={cert.image}
                             alt={`${cert.issuer} — ${cert.title}`}
                             loading="lazy"
+                            decoding="async"
                             className="h-32 w-32 object-contain sm:h-36 sm:w-36"
                           />
                         </div>
@@ -110,52 +111,105 @@ export default function Certifications() {
           ))}
         </div>
 
-        {/* Secondary Credentials — Clean Archival Index Table */}
-        {secondaryCerts.length > 0 && (
-          <div className="mt-14">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-[#EDBB00]">
-              Additional Diplomas &amp; Linux Credentials
+        {/* Row 2: All Additional Diplomas, Certificates & Red Hat Credentials (Visually Displayed) */}
+        {otherCerts.length > 0 && (
+          <div className="mt-10">
+            <p className="mb-5 font-mono text-xs uppercase tracking-[0.22em] text-[#EDBB00]">
+              Diplomas, Technical Training &amp; Red Hat Credentials
             </p>
-            <div className="divide-y divide-white/10 border-y border-white/10">
-              {secondaryCerts.map((cert, idx) => (
+            <div className="grid gap-6 md:grid-cols-2">
+              {otherCerts.map((cert, idx) => (
                 <motion.div
                   key={cert.id}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="grid gap-3 py-5 sm:grid-cols-12 sm:items-center"
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: idx * 0.06 }}
                 >
-                  <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#7EB6FF] sm:col-span-3">
-                    {cert.issuer}
-                  </div>
-                  <div className="sm:col-span-6">
-                    <h4 className="font-display text-base font-bold text-white">
-                      {cert.title}
-                    </h4>
-                    <p className="mt-0.5 text-xs text-[#9CA8C2]">
-                      {cert.description}
-                    </p>
-                  </div>
-                  <div className="sm:col-span-3 sm:text-right">
-                    {cert.credlyUrl ? (
-                      <a
-                        href={cert.credlyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#EDBB00] transition-colors hover:text-white"
-                      >
-                        <span>Credly</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    ) : (
-                      <span className="font-mono text-[11px] text-[#647290]">
-                        {cert.credentialId
-                          ? `ID: ${cert.credentialId.slice(0, 14)}…`
-                          : cert.issuerBadge}
-                      </span>
-                    )}
-                  </div>
+                  <SpotlightCard
+                    spotlightColor={
+                      idx % 2 === 0
+                        ? 'rgba(0, 77, 152, 0.24)'
+                        : 'rgba(165, 0, 68, 0.22)'
+                    }
+                    className="flex h-full flex-col justify-between border-white/12 bg-[#0A1122] p-5 sm:p-6"
+                  >
+                    <div>
+                      {/* Visual Certificate Preview OR Red Hat Verified Plaque */}
+                      {cert.image ? (
+                        <div className="mb-5 overflow-hidden border border-white/15 bg-[#060A14]">
+                          <img
+                            src={cert.image}
+                            alt={`${cert.issuer} — ${cert.title} certificate`}
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-[16/10] w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                          />
+                        </div>
+                      ) : (
+                        <div className="mb-5 flex aspect-[16/7] items-center justify-between border border-[#A50044]/40 bg-gradient-to-br from-[#1A0B15] via-[#0B1224] to-[#060A14] px-6 py-5">
+                          <div>
+                            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F48FB1]">
+                              Official Credly Credential
+                            </span>
+                            <p className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
+                              {cert.issuer}
+                            </p>
+                            {cert.credentialId && (
+                              <p className="mt-1 font-mono text-[11px] text-[#EDBB00]">
+                                ID: {cert.credentialId.slice(0, 18)}…
+                              </p>
+                            )}
+                          </div>
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[#EDBB00]/45 bg-[#060A14]/80 text-[#EDBB00]">
+                            <ShieldCheck className="h-7 w-7" />
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7EB6FF]">
+                          <Award className="h-3.5 w-3.5 text-[#EDBB00]" />
+                          {cert.issuer}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9CA8C2]">
+                          {cert.issuerBadge}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 font-display text-xl font-bold text-white">
+                        <UnderlineSweepText text={cert.title} />
+                      </h3>
+
+                      <p className="mt-2 text-sm leading-relaxed text-[#9CA8C2]">
+                        {cert.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                      {cert.credentialId ? (
+                        <span className="font-mono text-[11px] text-[#647290]">
+                          ID: {cert.credentialId}
+                        </span>
+                      ) : (
+                        <span className="font-mono text-[11px] text-[#647290]">
+                          Verified Completion
+                        </span>
+                      )}
+
+                      {cert.credlyUrl && (
+                        <a
+                          href={cert.credlyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#EDBB00]/50 bg-[#EDBB00]/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F7D34A] transition-all hover:bg-[#EDBB00] hover:text-[#060A14]"
+                        >
+                          <span>Verify on Credly</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </SpotlightCard>
                 </motion.div>
               ))}
             </div>

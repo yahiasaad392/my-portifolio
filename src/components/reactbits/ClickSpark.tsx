@@ -107,6 +107,8 @@ export default function ClickSpark({
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (prefersReducedMotion) return
+    // Keep mobile scrolling ultra-lightweight by only firing full-screen canvas sparks on mouse pointer
+    if (e.pointerType !== 'mouse') return
     const now = performance.now()
     const baseAngle = Math.random() * Math.PI * 2
 

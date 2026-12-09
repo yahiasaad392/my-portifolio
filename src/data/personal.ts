@@ -38,8 +38,8 @@ export const personal: PersonalInfo = {
   facebook: 'https://www.facebook.com/yahia.saad.524',
   cvPath: '/Yahia saad CV.pdf',
   photos: {
-    // Transparent studio cutout photo for Hero CipherPortrait
-    hero: '/images/photos/Gemini_Generated_Image_73h0ee73h0ee73h0.png',
+    // Optimized transparent studio cutout photo for Hero CipherPortrait
+    hero: '/images/photos/hero-portrait.png',
     // Editorial side-profile black suit for About section
     about: '/images/photos/photo-2.jpeg',
   },
