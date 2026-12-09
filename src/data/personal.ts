@@ -18,9 +18,9 @@ export const personal: PersonalInfo = {
   firstName: 'Yahia',
   lastName: 'Saad',
   title: 'Full-Stack & Security-Focused Software Engineer',
-  subtitle: 'Editorial precision meets production-grade web engineering.',
+  subtitle: 'Building Software Beyond the Browser.',
   tagline:
-    'Computer Science graduate engineering production web platforms, bilingual Arabic/English interfaces, Supabase backends, and security-driven software.',
+    'I’m a Computer Science graduate and Full-Stack Developer passionate about engineering production-ready web platforms and cross-platform applications, with a focus on scalable architecture, intuitive user experiences, and secure systems.',
   availability: 'Open for Full-Time & Select Freelance',
   location: 'Giza, Egypt',
   bio: [

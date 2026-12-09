@@ -135,12 +135,21 @@ export default function Hero() {
               </motion.span>
             </h1>
 
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.14 }}
+              className="mt-6 font-display text-xl font-bold tracking-tight text-white sm:text-2xl"
+            >
+              {personal.subtitle}
+            </motion.p>
+
             <BlurText
               as="p"
               animateBy="block"
-              delay={0.18}
+              delay={0.2}
               text={personal.tagline}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-[#C5D0E6] sm:text-lg"
+              className="mt-3 max-w-2xl text-base leading-relaxed text-[#C5D0E6] sm:text-lg"
             />
 
             {/* Primary WhatsApp CTA + Secondary Actions */}
